@@ -17,408 +17,133 @@
     overflow: hidden;
     user-select: none;
   }
-
-  /* === SIGHT WORD GAME === */
-  #word-game {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-  }
-  #word-game h1 {
-    color: #fff;
-    font-size: 48px;
-    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
-  }
-  #score-display {
-    color: rgba(255,255,255,0.8);
-    font-size: 20px;
-  }
+  .screen { display: flex; flex-direction: column; align-items: center; gap: 30px; }
+  .screen h1 { color: #fff; font-size: 48px; text-shadow: 3px 3px 6px rgba(0,0,0,0.3); }
+  #score-display { color: rgba(255,255,255,0.8); font-size: 20px; }
   #sight-word-card {
-    background: #fff;
-    border-radius: 24px;
-    padding: 40px 80px;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
-    min-width: 250px;
-    text-align: center;
-  }
-  #sight-word {
-    font-size: 96px;
-    font-weight: bold;
-    color: #2d3436;
-    text-transform: lowercase;
-  }
-  #mic-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-  }
-  #message {
-    font-size: 28px;
-    color: #ffeaa7;
-    min-height: 40px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-    text-align: center;
-  }
-  #mic-indicator {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: rgba(255,255,255,0.7);
-    font-size: 16px;
-  }
-  #mic-dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #636e72;
+    background: #fff; border-radius: 24px; padding: 40px 80px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3); min-width: 250px; text-align: center;
     transition: background 0.3s;
   }
-  #mic-dot.listening {
-    background: #e74c3c;
-    animation: micPulse 1s ease infinite;
-  }
-  @keyframes micPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(231,76,60,0.6); }
-    50% { box-shadow: 0 0 0 8px rgba(231,76,60,0); }
-  }
-  #mic-status {
-    color: rgba(255,255,255,0.7);
-    font-size: 16px;
-    min-height: 22px;
-  }
-  #heard-text {
-    color: #ffeaa7;
-    font-size: 22px;
-    min-height: 28px;
-    font-style: italic;
-  }
-  #timer-bar-container {
-    width: 300px;
-    height: 14px;
-    background: rgba(255,255,255,0.2);
-    border-radius: 7px;
-    overflow: hidden;
-  }
-  #timer-bar {
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(90deg, #55efc4, #00b894);
-    border-radius: 7px;
-    transition: width 0.1s linear, background 0.3s;
-  }
-  #timer-bar.warning {
-    background: linear-gradient(90deg, #fdcb6e, #e17055);
-  }
-  #timer-bar.danger {
-    background: linear-gradient(90deg, #ff7675, #d63031);
-  }
-  #start-btn {
-    padding: 16px 48px;
-    font-size: 28px;
-    font-weight: bold;
-    border: none;
-    border-radius: 50px;
-    background: linear-gradient(135deg, #fdcb6e, #e17055);
-    color: #fff;
-    cursor: pointer;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
-    transition: transform 0.15s, box-shadow 0.15s;
-    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
-  }
-  #start-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
-  #start-btn:active { transform: translateY(1px); }
+  #sight-word { font-size: 96px; font-weight: bold; color: #2d3436; text-transform: lowercase; }
+  #sight-word-card.success { background: linear-gradient(135deg, #55efc4, #00b894); }
+  #sight-word-card.timeout { background: linear-gradient(135deg, #fdcb6e, #e17055); }
+  #sight-word-card.success #sight-word,
+  #sight-word-card.timeout #sight-word { color: #fff; }
+  .word-success { animation: wordPop 0.6s ease; }
+  @keyframes wordPop { 50% { transform: scale(1.15); } }
 
-  .word-success {
-    animation: wordPop 0.6s ease;
-  }
-  @keyframes wordPop {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-    100% { transform: scale(1); }
-  }
-  #sight-word-card.success {
-    background: linear-gradient(135deg, #55efc4, #00b894);
-    transition: background 0.3s;
-  }
-  #sight-word-card.success #sight-word {
-    color: #fff;
-  }
-  #sight-word-card.timeout {
-    background: linear-gradient(135deg, #fdcb6e, #e17055);
-    transition: background 0.3s;
-  }
-  #sight-word-card.timeout #sight-word {
-    color: #fff;
-  }
+  #mic-area { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .hint-text { min-height: 28px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); text-align: center; }
+  #message { font-size: 28px; color: #ffeaa7; }
+  #mic-indicator { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,0.7); font-size: 16px; }
+  #mic-dot { width: 12px; height: 12px; border-radius: 50%; background: #636e72; transition: background 0.3s; }
+  #mic-dot.listening { background: #e74c3c; animation: micPulse 1s ease infinite; }
+  @keyframes micPulse { 50% { box-shadow: 0 0 0 8px rgba(231,76,60,0); } }
+  #heard-text { color: #ffeaa7; font-size: 22px; font-style: italic; }
 
-  /* === ARCHERY GAME === */
-  #archery-game {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    max-width: 800px;
-  }
-  #archery-game h1 {
-    color: #fff;
-    font-size: 40px;
-    text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
-  }
-  #archery-hud {
-    display: flex;
-    gap: 40px;
-    color: #fff;
-    font-size: 22px;
-  }
-  #archery-canvas {
-    border-radius: 16px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
-    cursor: crosshair;
-    max-width: 100%;
-  }
-  #archery-msg {
-    font-size: 26px;
-    color: #ffeaa7;
-    min-height: 36px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
-  }
+  #timer-bar-container { width: 300px; height: 14px; background: rgba(255,255,255,0.2); border-radius: 7px; overflow: hidden; }
+  #timer-bar { height: 100%; width: 100%; border-radius: 7px; transition: width 0.1s linear, background 0.3s;
+    background: linear-gradient(90deg, #55efc4, #00b894); }
+  #timer-bar.warning { background: linear-gradient(90deg, #fdcb6e, #e17055); }
+  #timer-bar.danger { background: linear-gradient(90deg, #ff7675, #d63031); }
 
-  /* Transition overlay */
-  #transition {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.7);
-    z-index: 100;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 42px;
-    font-weight: bold;
-    text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
-    gap: 20px;
-  }
-  #transition .sub {
-    font-size: 24px;
-    color: #ffeaa7;
-  }
+  /* Archery */
+  #archery-game { display: none; width: 100%; max-width: 800px; }
+  #archery-game h1 { font-size: 40px; }
+  #archery-hud { display: flex; gap: 40px; color: #fff; font-size: 22px; }
+  #archery-canvas { border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.4); cursor: crosshair; max-width: 100%; }
+  #archery-msg { font-size: 26px; color: #ffeaa7; min-height: 36px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
 
-  /* === SETTINGS PANEL === */
+  /* Overlays */
+  .overlay {
+    display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+    flex-direction: column; align-items: center; justify-content: center;
+  }
+  #transition { background: rgba(0,0,0,0.7); z-index: 100; color: #fff; font-size: 42px;
+    font-weight: bold; text-shadow: 3px 3px 6px rgba(0,0,0,0.5); gap: 20px; }
+  #transition .sub { font-size: 24px; color: #ffeaa7; }
+  #settings-overlay { background: rgba(0,0,0,0.6); z-index: 300; }
+
+  /* Settings */
   #settings-btn {
-    position: fixed;
-    top: 16px;
-    right: 16px;
-    z-index: 200;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: none;
-    background: rgba(255,255,255,0.2);
-    color: #fff;
-    font-size: 22px;
-    cursor: pointer;
-    backdrop-filter: blur(5px);
-    transition: background 0.2s;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: fixed; top: 16px; right: 16px; z-index: 200;
+    width: 44px; height: 44px; border-radius: 50%; border: none;
+    background: rgba(255,255,255,0.2); color: #fff; font-size: 22px;
+    cursor: pointer; backdrop-filter: blur(5px); transition: background 0.2s;
+    display: flex; align-items: center; justify-content: center;
   }
   #settings-btn:hover { background: rgba(255,255,255,0.35); }
-
-  #settings-overlay {
-    display: none;
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(0,0,0,0.6);
-    z-index: 300;
-    align-items: center;
-    justify-content: center;
-  }
   #settings-panel {
-    background: #fff;
-    border-radius: 20px;
-    padding: 28px 32px;
-    max-width: 480px;
-    width: 90%;
-    max-height: 80vh;
-    overflow-y: auto;
-    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-    color: #2d3436;
+    background: #fff; border-radius: 20px; padding: 28px 32px;
+    max-width: 480px; width: 90%; max-height: 80vh; overflow-y: auto;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4); color: #2d3436;
   }
-  #settings-panel h2 {
-    margin-bottom: 16px;
-    font-size: 24px;
-  }
+  #settings-panel h2 { margin-bottom: 16px; font-size: 24px; }
   .settings-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 8px 0;
-    border-bottom: 1px solid #eee;
-    gap: 10px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 0; border-bottom: 1px solid #eee; gap: 10px;
   }
   .settings-row:last-child { border-bottom: none; }
-  .settings-word {
-    font-size: 20px;
-    font-weight: bold;
-    min-width: 60px;
+  .settings-word { font-size: 20px; font-weight: bold; min-width: 60px; }
+  .settings-count { display: flex; align-items: center; gap: 6px; }
+  .settings-count input[type="number"] { width: 50px; padding: 4px 6px; font-size: 16px; border: 2px solid #dfe6e9; border-radius: 8px; text-align: center; }
+  .settings-count label { font-size: 14px; color: #636e72; }
+  .toggle { position: relative; width: 44px; height: 24px; }
+  .toggle input { opacity: 0; width: 0; height: 0; }
+  .toggle .slider {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: #ccc; border-radius: 24px; cursor: pointer; transition: background 0.2s;
   }
-  .settings-count {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  .toggle .slider::before {
+    content: ''; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px;
+    background: #fff; border-radius: 50%; transition: transform 0.2s;
   }
-  .settings-count input[type="number"] {
-    width: 50px;
-    padding: 4px 6px;
-    font-size: 16px;
-    border: 2px solid #dfe6e9;
-    border-radius: 8px;
-    text-align: center;
-  }
-  .settings-count label {
-    font-size: 14px;
-    color: #636e72;
-  }
-  .settings-toggle {
-    position: relative;
-    width: 44px;
-    height: 24px;
-  }
-  .settings-toggle input {
-    opacity: 0;
-    width: 0;
-    height: 0;
-  }
-  .settings-toggle .slider {
-    position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: #ccc;
-    border-radius: 24px;
-    cursor: pointer;
-    transition: background 0.2s;
-  }
-  .settings-toggle .slider::before {
-    content: '';
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    left: 3px;
-    bottom: 3px;
-    background: #fff;
-    border-radius: 50%;
-    transition: transform 0.2s;
-  }
-  .settings-toggle input:checked + .slider {
-    background: #00b894;
-  }
-  .settings-toggle input:checked + .slider::before {
-    transform: translateX(20px);
-  }
+  .toggle input:checked + .slider { background: #00b894; }
+  .toggle input:checked + .slider::before { transform: translateX(20px); }
   .mastery-setting {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
-    padding-bottom: 12px;
-    border-bottom: 2px solid #dfe6e9;
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px; padding-bottom: 12px; border-bottom: 2px solid #dfe6e9;
   }
-  .mastery-setting label {
-    font-size: 16px;
-    font-weight: bold;
-  }
-  .mastery-setting input[type="number"] {
-    width: 55px;
-    padding: 4px 6px;
-    font-size: 18px;
-    border: 2px solid #dfe6e9;
-    border-radius: 8px;
-    text-align: center;
-  }
+  .mastery-setting label { font-size: 16px; font-weight: bold; }
+  .mastery-setting input[type="number"] { width: 55px; padding: 4px 6px; font-size: 18px; border: 2px solid #dfe6e9; border-radius: 8px; text-align: center; }
   #settings-close {
-    margin-top: 16px;
-    padding: 10px 32px;
-    font-size: 18px;
-    font-weight: bold;
-    border: none;
-    border-radius: 50px;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: #fff;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    margin-top: 16px; padding: 10px 32px; font-size: 18px; font-weight: bold; border: none;
+    border-radius: 50px; background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
   }
   #settings-close:hover { opacity: 0.9; }
   #settings-reset {
-    margin-top: 16px;
-    margin-left: 10px;
-    padding: 10px 24px;
-    font-size: 16px;
-    border: 2px solid #d63031;
-    border-radius: 50px;
-    background: #fff;
-    color: #d63031;
-    cursor: pointer;
-    font-weight: bold;
+    margin-top: 16px; margin-left: 10px; padding: 10px 24px; font-size: 16px;
+    border: 2px solid #d63031; border-radius: 50px; background: #fff;
+    color: #d63031; cursor: pointer; font-weight: bold;
   }
   #settings-reset:hover { background: #d63031; color: #fff; }
   .group-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 10px;
-    margin-top: 14px;
-    margin-bottom: 4px;
-    font-weight: bold;
-    font-size: 16px;
-    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(135deg, #667eea, #764ba2); color: #fff;
+    padding: 10px 14px; border-radius: 10px; margin-top: 14px; margin-bottom: 4px;
+    font-weight: bold; font-size: 16px; cursor: pointer;
   }
   .group-header:first-child { margin-top: 0; }
-  .group-right {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 13px;
-    font-weight: normal;
-  }
-  .group-count {
-    opacity: 0.8;
-    min-width: 40px;
-    text-align: right;
-  }
+  .group-right { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: normal; }
+  .group-count { opacity: 0.8; min-width: 40px; text-align: right; }
   .group-btn {
-    padding: 2px 8px;
-    border: 1px solid rgba(255,255,255,0.5);
-    border-radius: 6px;
-    background: rgba(255,255,255,0.15);
-    color: #fff;
-    font-size: 12px;
-    cursor: pointer;
+    padding: 2px 8px; border: 1px solid rgba(255,255,255,0.5); border-radius: 6px;
+    background: rgba(255,255,255,0.15); color: #fff; font-size: 12px; cursor: pointer;
   }
   .group-btn:hover { background: rgba(255,255,255,0.3); }
   .group-words { margin-bottom: 4px; }
   .group-words.collapsed { display: none; }
-  .group-chevron {
-    transition: transform 0.2s;
-    display: inline-block;
-    margin-right: 8px;
-  }
+  .group-chevron { transition: transform 0.2s; display: inline-block; margin-right: 8px; }
   .group-chevron.collapsed { transform: rotate(-90deg); }
 </style>
 </head>
 <body>
 
-<!-- SETTINGS BUTTON -->
 <button id="settings-btn">&#9881;</button>
 
-<!-- SETTINGS OVERLAY -->
-<div id="settings-overlay">
+<div id="settings-overlay" class="overlay">
   <div id="settings-panel">
     <h2>Settings</h2>
     <div class="mastery-setting">
@@ -426,686 +151,57 @@
       <input type="number" id="mastery-input" min="1" max="99" value="5">
     </div>
     <div class="mastery-setting">
-      <label class="settings-toggle" style="margin-right:6px;">
+      <label class="toggle" style="margin-right:6px;">
         <input type="checkbox" id="rotation-toggle">
         <span class="slider"></span>
       </label>
       <label for="rotation-toggle">Rotation mode</label>
-      <span style="font-size:12px; color:#636e72;">(mastering a word brings in a new one)</span>
+      <span style="font-size:12px;color:#636e72;">(mastering a word brings in a new one)</span>
     </div>
     <div id="word-settings-list"></div>
-    <div style="display:flex; align-items:center; justify-content:center; flex-wrap:wrap;">
+    <div style="display:flex;align-items:center;justify-content:center;flex-wrap:wrap;">
       <button id="settings-close">Done</button>
       <button id="settings-reset">Reset</button>
     </div>
   </div>
 </div>
 
-<!-- SIGHT WORD GAME -->
-<div id="word-game">
+<div id="word-game" class="screen">
   <h1>Sight Words!</h1>
   <div id="score-display">Words Read: <span id="score">0</span></div>
-  <div id="sight-word-card">
-    <div id="sight-word"></div>
-  </div>
+  <div id="sight-word-card"><div id="sight-word"></div></div>
   <div id="mic-area">
-    <div id="message">Say the word!</div>
+    <div id="message" class="hint-text">Say the word!</div>
     <div id="timer-bar-container"><div id="timer-bar"></div></div>
     <div id="mic-indicator"><div id="mic-dot"></div><span id="mic-status"></span></div>
-    <div id="heard-text"></div>
+    <div id="heard-text" class="hint-text"></div>
   </div>
-  <button id="start-btn" style="display:none;">Next Word</button>
 </div>
 
-<!-- ARCHERY GAME -->
-<div id="archery-game">
+<div id="archery-game" class="screen">
   <h1>Target Practice!</h1>
-  <div id="archery-hud">
-    <span>Score: <span id="hits">0</span></span>
-  </div>
+  <div id="archery-hud"><span>Score: <span id="hits">0</span></span></div>
   <canvas id="archery-canvas" width="700" height="450"></canvas>
   <div id="archery-msg">Click or tap to shoot!</div>
 </div>
 
-<!-- TRANSITION OVERLAY -->
-<div id="transition">
+<div id="transition" class="overlay">
   <div id="transition-text"></div>
   <div class="sub" id="transition-sub"></div>
 </div>
 
 <script>
-// ============ SIGHT WORDS (loaded from words.json) ============
-let ALL_GROUPS = []; // groups from config
-let ALL_WORDS = []; // flat list of all words
-let activeWords = []; // filtered to only unmastered + enabled
-let MASTERY_COUNT = parseInt(localStorage.getItem('sightWordMastery')) || 5;
-let ROTATION_ON = localStorage.getItem('sightWordRotationOn') === 'true';
-const COUNTS_KEY = 'sightWordCounts';
-const DISABLED_KEY = 'sightWordDisabled';
-const SCORE_KEY = 'sightWordScore';
-
-function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-
-function loadCounts() {
-  try { return JSON.parse(localStorage.getItem(COUNTS_KEY)) || {}; } catch(e) { return {}; }
-}
-
-function saveCounts(counts) {
-  localStorage.setItem(COUNTS_KEY, JSON.stringify(counts));
-}
-
-function loadDisabled() {
-  try { return JSON.parse(localStorage.getItem(DISABLED_KEY)) || {}; } catch(e) { return {}; }
-}
-
-function saveDisabled(disabled) {
-  localStorage.setItem(DISABLED_KEY, JSON.stringify(disabled));
-}
-
-function loadCollapsed() {
-  try { return JSON.parse(localStorage.getItem('sightWordCollapsed')) || {}; } catch(e) { return {}; }
-}
-
-function saveCollapsed(state) {
-  localStorage.setItem('sightWordCollapsed', JSON.stringify(state));
-}
-
-function incrementCount(word) {
-  const counts = loadCounts();
-  counts[word] = (counts[word] || 0) + 1;
-  saveCounts(counts);
-  return counts[word];
-}
-
-function loadScore() {
-  return parseInt(localStorage.getItem(SCORE_KEY)) || 0;
-}
-
-function saveScore(score) {
-  localStorage.setItem(SCORE_KEY, String(score));
-}
-
-function refreshActiveWords() {
-  const counts = loadCounts();
-  const disabled = loadDisabled();
-  const eligible = ALL_WORDS.filter(w =>
-    !disabled[w.word] && (counts[w.word] || 0) < MASTERY_COUNT
-  );
-  activeWords = eligible;
-}
-
-function getAlts(word) {
-  const entry = ALL_WORDS.find(w => w.word === word);
-  return entry ? entry.alts : [word.toLowerCase()];
-}
-
-// ============ GAME STATE ============
-let currentWordText = '';
-let wordsRead = loadScore();
-let wordMatched = false;
-let wordTimer = null;
-let wordTickInterval = null;
-const WORD_TIME = 5000;
-const timerBar = document.getElementById('timer-bar');
-
-let isSpeaking = false;
-
-function sayWord(word, callback) {
-  let called = false;
-  function done() {
-    if (called) return;
-    called = true;
-    isSpeaking = false;
-    if (callback) callback();
-  }
-  try {
-    isSpeaking = true;
-    speechSynthesis.cancel();
-    setTimeout(() => {
-      const utterance = new SpeechSynthesisUtterance(word);
-      utterance.rate = 0.85;
-      utterance.pitch = 1.1;
-      utterance.lang = 'en-US';
-      utterance.onend = done;
-      utterance.onerror = done;
-      speechSynthesis.speak(utterance);
-      // Fallback in case onend never fires
-      setTimeout(done, 2500);
-    }, 100);
-  } catch(e) {
-    done();
-  }
-}
-
-const wordGame = document.getElementById('word-game');
-const archeryGame = document.getElementById('archery-game');
-const sightWordEl = document.getElementById('sight-word');
-const sightWordCard = document.getElementById('sight-word-card');
-const message = document.getElementById('message');
-const scoreEl = document.getElementById('score');
-const micDot = document.getElementById('mic-dot');
-const micStatus = document.getElementById('mic-status');
-const heardText = document.getElementById('heard-text');
-const startBtn = document.getElementById('start-btn');
-const transitionEl = document.getElementById('transition');
-const transitionText = document.getElementById('transition-text');
-const transitionSub = document.getElementById('transition-sub');
-
-function stopTimers() {
-  if (wordTimer) { clearTimeout(wordTimer); wordTimer = null; }
-  if (wordTickInterval) { clearInterval(wordTickInterval); wordTickInterval = null; }
-}
-
-function showNewWord() {
-  stopTimers();
-  refreshActiveWords();
-
-  // All words mastered!
-  if (activeWords.length === 0) {
-    sightWordEl.textContent = '';
-    message.textContent = 'You learned all the words!';
-    sightWordCard.classList.add('success');
-    heardText.textContent = '';
-    return;
-  }
-
-  // Pick a word different from current
-  let entry;
-  do { entry = pick(activeWords); } while (entry.word === currentWordText && activeWords.length > 1);
-  currentWordText = entry.word;
-  wordMatched = false;
-  sightWordEl.textContent = currentWordText;
-  sightWordCard.classList.remove('success');
-  sightWordCard.classList.remove('word-success');
-  sightWordCard.classList.remove('timeout');
-  message.textContent = 'Say the word!';
-  heardText.textContent = '';
-  startBtn.style.display = 'none';
-
-  // Countdown bar
-  const startTime = Date.now();
-  timerBar.style.width = '100%';
-  timerBar.classList.remove('warning', 'danger');
-
-  wordTickInterval = setInterval(() => {
-    const elapsed = Date.now() - startTime;
-    const pct = Math.max(0, 1 - elapsed / WORD_TIME) * 100;
-    timerBar.style.width = pct + '%';
-    if (pct < 30) {
-      timerBar.classList.add('danger');
-      timerBar.classList.remove('warning');
-    } else if (pct < 60) {
-      timerBar.classList.add('warning');
-    }
-  }, 50);
-
-  // 5-second timeout — say the word and move on
-  wordTimer = setTimeout(() => {
-    if (wordMatched) return;
-    wordMatched = true;
-    stopTimers();
-    timerBar.style.width = '0%';
-    sightWordCard.classList.add('timeout');
-    message.textContent = `The word is "${currentWordText}"`;
-    heardText.textContent = '';
-    sayWord(currentWordText, () => {
-      setTimeout(() => {
-        sightWordCard.classList.remove('timeout');
-        showNewWord();
-      }, 1000);
-    });
-  }, WORD_TIME);
-}
-
-// Normalize text for matching
-function normalize(s) {
-  return s.toLowerCase().replace(/[^a-z0-9]/g, '').trim();
-}
-
-function checkMatch(transcript) {
-  if (wordMatched) return;
-  const heard = normalize(transcript);
-  const target = normalize(currentWordText);
-  const alts = getAlts(currentWordText);
-
-  // Split heard text into words and check each against accepted alternatives
-  const heardWords = transcript.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().split(/\s+/);
-  const matched = alts.some(alt => heardWords.includes(alt) || heard.includes(alt));
-
-  if (matched) {
-    wordMatched = true;
-    stopTimers();
-    const count = incrementCount(currentWordText);
-    // Auto-disable mastered words, and rotate in a new one if rotation is on
-    if (count >= MASTERY_COUNT) {
-      const disabled = loadDisabled();
-      disabled[currentWordText] = true;
-      if (ROTATION_ON) {
-        // Find a word that's disabled, unmastered, and not user-toggled-off
-        const counts = loadCounts();
-        const candidate = ALL_WORDS.find(w =>
-          disabled[w.word] && w.word !== currentWordText && (counts[w.word] || 0) < MASTERY_COUNT
-        );
-        if (candidate) {
-          delete disabled[candidate.word];
-        }
-      }
-      saveDisabled(disabled);
-    }
-    wordsRead++;
-    saveScore(wordsRead);
-    scoreEl.textContent = wordsRead;
-    sightWordCard.classList.add('success');
-    sightWordCard.classList.add('word-success');
-    const masteredMsg = count >= MASTERY_COUNT ? ` (Mastered!)` : ` (${count}/${MASTERY_COUNT})`;
-    message.textContent = `Yes! "${currentWordText}"!${masteredMsg}`;
-    heardText.textContent = '';
-
-    sayWord(currentWordText, () => {
-      setTimeout(() => {
-        showTransition(`You said "${currentWordText}"!`, 'Time for Target Practice!', () => {
-          startArchery();
-        });
-      }, 300);
-    });
-  }
-}
-
-// ============ SPEECH RECOGNITION (always-on) ============
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-let recognition = null;
-let micStarted = false;
-
-function startListening() {
-  if (!recognition || micStarted) return;
-  try {
-    recognition.start();
-    micStarted = true;
-  } catch(e) {}
-}
-
-if (SpeechRecognition) {
-  recognition = new SpeechRecognition();
-  recognition.continuous = true;
-  recognition.interimResults = true;
-  recognition.lang = 'en-US';
-
-  recognition.onstart = () => {
-    micDot.classList.add('listening');
-    micStatus.textContent = 'Listening';
-  };
-
-  recognition.onresult = (event) => {
-    if (isSpeaking) return; // Ignore mic input while TTS is playing
-    let transcript = '';
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      transcript += event.results[i][0].transcript;
-    }
-    if (transcript.trim().length > 0) {
-      heardText.textContent = `"${transcript.trim()}"`;
-      checkMatch(transcript);
-    }
-  };
-
-  recognition.onend = () => {
-    micDot.classList.remove('listening');
-    micStarted = false;
-    setTimeout(startListening, 200);
-  };
-
-  recognition.onerror = (event) => {
-    micDot.classList.remove('listening');
-    micStarted = false;
-    if (event.error === 'not-allowed') {
-      micStatus.textContent = 'Mic access needed — reload to try again';
-    }
-    if (event.error !== 'not-allowed') {
-      setTimeout(startListening, 500);
-    }
-  };
-
-  // Start mic on first user interaction
-  document.addEventListener('click', function initMic() {
-    document.removeEventListener('click', initMic);
-    startListening();
-  });
-} else {
-  micStatus.textContent = 'No mic support';
-  // Fallback: show a button to skip
-  startBtn.style.display = '';
-  startBtn.textContent = 'I said it!';
-  startBtn.addEventListener('click', () => {
-    if (!wordMatched) {
-      wordMatched = true;
-      incrementCount(currentWordText);
-      wordsRead++;
-      saveScore(wordsRead);
-      scoreEl.textContent = wordsRead;
-      sightWordCard.classList.add('success');
-      message.textContent = `"${currentWordText}"!`;
-      setTimeout(() => {
-        showTransition(`"${currentWordText}"!`, 'Time for Target Practice!', () => {
-          startArchery();
-        });
-      }, 800);
-    }
-  });
-}
-
-// ============ TRANSITION ============
-function showTransition(text, sub, callback) {
-  transitionText.textContent = text;
-  transitionSub.textContent = sub;
-  transitionEl.style.display = 'flex';
-  setTimeout(() => {
-    transitionEl.style.display = 'none';
-    callback();
-  }, 2000);
-}
-
-// ============ ARCHERY GAME ============
-const canvas = document.getElementById('archery-canvas');
-const ctx = canvas.getContext('2d');
-const hitsEl = document.getElementById('hits');
-const archeryMsg = document.getElementById('archery-msg');
-
-let archeryState = {
-  arrows: 1,
-  hits: 0,
-  targetX: 350,
-  targetY: 120,
-  targetRadius: 50,
-  targetDX: 2,
-  targetDY: 0.7,
-  arrowFlying: false,
-  arrowX: 350,
-  arrowY: 420,
-  arrowTargetX: 0,
-  arrowTargetY: 0,
-  arrowProgress: 0,
-  arrowStartX: 350,
-  arrowStartY: 420,
-  particles: [],
-  done: false,
-  animId: null,
-  resultIcon: null, // 'hit' or 'miss'
-  resultAlpha: 0
+// ============ HELPERS ============
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); },
+  del(k) { localStorage.removeItem(k); }
 };
 
-function startArchery() {
-  wordGame.style.display = 'none';
-  archeryGame.style.display = 'flex';
-
-  archeryState.arrows = 1;
-  archeryState.targetX = 350;
-  archeryState.targetY = 120;
-  archeryState.targetDX = 1.5 + Math.random() * 1.5;
-  archeryState.targetDY = 0.5 + Math.random() * 0.8;
-  archeryState.arrowFlying = false;
-  archeryState.particles = [];
-  archeryState.done = false;
-  archeryState.resultIcon = null;
-  archeryState.resultAlpha = 0;
-
-  hitsEl.textContent = archeryState.hits;
-  archeryMsg.textContent = 'Click or tap to shoot!';
-
-  if (archeryState.animId) cancelAnimationFrame(archeryState.animId);
-  archeryLoop();
-}
-
-function drawTarget(x, y, r) {
-  const colors = ['#e74c3c','#fff','#e74c3c','#fff','#e74c3c'];
-  for (let i = 4; i >= 0; i--) {
-    ctx.beginPath();
-    ctx.arc(x, y, r * (i + 1) / 5, 0, Math.PI * 2);
-    ctx.fillStyle = colors[i];
-    ctx.fill();
-    ctx.strokeStyle = '#c0392b';
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
-}
-
-function drawBow(x, y) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.strokeStyle = '#8B4513';
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.arc(0, 0, 30, -Math.PI * 0.7, Math.PI * 0.7);
-  ctx.stroke();
-  ctx.strokeStyle = '#dfe6e9';
-  ctx.lineWidth = 2;
-  ctx.beginPath();
-  ctx.moveTo(30 * Math.cos(-Math.PI * 0.7), 30 * Math.sin(-Math.PI * 0.7));
-  ctx.lineTo(30 * Math.cos(Math.PI * 0.7), 30 * Math.sin(Math.PI * 0.7));
-  ctx.stroke();
-  if (!archeryState.arrowFlying && !archeryState.done) {
-    ctx.strokeStyle = '#795548';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(-25, 0);
-    ctx.lineTo(10, 0);
-    ctx.stroke();
-    ctx.fillStyle = '#555';
-    ctx.beginPath();
-    ctx.moveTo(10, 0);
-    ctx.lineTo(4, -5);
-    ctx.lineTo(4, 5);
-    ctx.closePath();
-    ctx.fill();
-  }
-  ctx.restore();
-}
-
-function drawArrow(x, y, angle) {
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(angle);
-  ctx.strokeStyle = '#795548';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(-20, 0);
-  ctx.lineTo(15, 0);
-  ctx.stroke();
-  ctx.fillStyle = '#555';
-  ctx.beginPath();
-  ctx.moveTo(15, 0);
-  ctx.lineTo(8, -5);
-  ctx.lineTo(8, 5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.fillStyle = '#e74c3c';
-  ctx.beginPath();
-  ctx.moveTo(-20, 0);
-  ctx.lineTo(-26, -5);
-  ctx.lineTo(-22, 0);
-  ctx.lineTo(-26, 5);
-  ctx.closePath();
-  ctx.fill();
-  ctx.restore();
-}
-
-function spawnParticles(x, y, color) {
-  for (let i = 0; i < 15; i++) {
-    archeryState.particles.push({
-      x, y,
-      vx: (Math.random() - 0.5) * 8,
-      vy: (Math.random() - 0.5) * 8,
-      life: 30 + Math.random() * 20,
-      maxLife: 50,
-      color: color,
-      size: 3 + Math.random() * 4
-    });
-  }
-}
-
-function drawGrass() {
-  ctx.fillStyle = '#27ae60';
-  ctx.fillRect(0, 380, 700, 70);
-  ctx.fillStyle = '#2ecc71';
-  for (let x = 0; x < 700; x += 12) {
-    const h = 8 + Math.random() * 12;
-    ctx.fillRect(x, 380 - h / 2, 3, h);
-  }
-}
-
-function archeryLoop() {
-  const s = archeryState;
-  ctx.clearRect(0, 0, 700, 450);
-
-  const sky = ctx.createLinearGradient(0, 0, 0, 380);
-  sky.addColorStop(0, '#74b9ff');
-  sky.addColorStop(1, '#dfe6e9');
-  ctx.fillStyle = sky;
-  ctx.fillRect(0, 0, 700, 380);
-
-  ctx.fillStyle = 'rgba(255,255,255,0.7)';
-  [100, 300, 520].forEach((cx, i) => {
-    const cy = 50 + i * 25;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 25, 0, Math.PI * 2);
-    ctx.arc(cx + 25, cy - 10, 20, 0, Math.PI * 2);
-    ctx.arc(cx + 45, cy, 25, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
-  drawGrass();
-
-  s.targetX += s.targetDX;
-  s.targetY += s.targetDY;
-  if (s.targetX < s.targetRadius + 20 || s.targetX > 700 - s.targetRadius - 20) s.targetDX *= -1;
-  if (s.targetY < s.targetRadius + 20 || s.targetY > 250) s.targetDY *= -1;
-
-  drawTarget(s.targetX, s.targetY, s.targetRadius);
-
-  if (s.arrowFlying) {
-    s.arrowProgress += 0.04;
-    if (s.arrowProgress >= 1) {
-      s.arrowProgress = 1;
-      s.arrowFlying = false;
-
-      const dx = s.arrowX - s.targetX;
-      const dy = s.arrowY - s.targetY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      const isHit = dist < s.targetRadius + 5;
-      if (isHit) {
-        s.hits++;
-        hitsEl.textContent = s.hits;
-        spawnParticles(s.arrowX, s.arrowY, '#f1c40f');
-        archeryMsg.textContent = dist < s.targetRadius * 0.4 ? 'BULLSEYE!' : 'HIT!';
-      } else {
-        spawnParticles(s.arrowX, s.arrowY, '#636e72');
-        archeryMsg.textContent = 'Miss!';
-      }
-
-      s.done = true;
-      s.resultIcon = isHit ? 'hit' : 'miss';
-      s.resultAlpha = 0;
-      const resultMsg = isHit ? (dist < s.targetRadius * 0.4 ? 'Bullseye!' : 'Nice hit!') : 'You missed!';
-      setTimeout(() => {
-        showTransition(resultMsg, 'Next word!', () => {
-          archeryGame.style.display = 'none';
-          wordGame.style.display = 'flex';
-          showNewWord();
-        });
-      }, 1800);
-    }
-
-    const t = s.arrowProgress;
-    s.arrowX = s.arrowStartX + (s.arrowTargetX - s.arrowStartX) * t;
-    s.arrowY = s.arrowStartY + (s.arrowTargetY - s.arrowStartY) * t - Math.sin(t * Math.PI) * 40;
-
-    const angle = Math.atan2(
-      (s.arrowTargetY - s.arrowStartY) - Math.cos(t * Math.PI) * 40 * Math.PI,
-      s.arrowTargetX - s.arrowStartX
-    );
-    drawArrow(s.arrowX, s.arrowY, angle);
-  }
-
-  drawBow(350, 420);
-
-  // Draw big result icon (check or X)
-  if (s.resultIcon) {
-    s.resultAlpha = Math.min(1, s.resultAlpha + 0.06);
-    ctx.save();
-    ctx.globalAlpha = s.resultAlpha;
-    ctx.translate(350, 200);
-    ctx.lineWidth = 14;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    if (s.resultIcon === 'hit') {
-      // Green circle + checkmark
-      ctx.fillStyle = 'rgba(0,184,148,0.85)';
-      ctx.beginPath();
-      ctx.arc(0, 0, 70, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.beginPath();
-      ctx.moveTo(-30, 0);
-      ctx.lineTo(-8, 25);
-      ctx.lineTo(32, -25);
-      ctx.stroke();
-    } else {
-      // Red circle + X
-      ctx.fillStyle = 'rgba(214,48,49,0.85)';
-      ctx.beginPath();
-      ctx.arc(0, 0, 70, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.beginPath();
-      ctx.moveTo(-25, -25);
-      ctx.lineTo(25, 25);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(25, -25);
-      ctx.lineTo(-25, 25);
-      ctx.stroke();
-    }
-    ctx.restore();
-  }
-
-  s.particles = s.particles.filter(p => p.life > 0);
-  s.particles.forEach(p => {
-    p.x += p.vx;
-    p.y += p.vy;
-    p.vy += 0.2;
-    p.life--;
-    ctx.globalAlpha = p.life / p.maxLife;
-    ctx.fillStyle = p.color;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.size * (p.life / p.maxLife), 0, Math.PI * 2);
-    ctx.fill();
-    ctx.globalAlpha = 1;
-  });
-
-  s.animId = requestAnimationFrame(archeryLoop);
-}
-
-canvas.addEventListener('click', (e) => {
-  const s = archeryState;
-  if (s.arrowFlying || s.done || s.arrows <= 0) return;
-
-  const rect = canvas.getBoundingClientRect();
-  const scaleX = 700 / rect.width;
-  const scaleY = 450 / rect.height;
-  const clickX = (e.clientX - rect.left) * scaleX;
-  const clickY = (e.clientY - rect.top) * scaleY;
-
-  s.arrowFlying = true;
-  s.arrowProgress = 0;
-  s.arrowStartX = 350;
-  s.arrowStartY = 420;
-  s.arrowTargetX = clickX;
-  s.arrowTargetY = clickY;
-  s.arrowX = 350;
-  s.arrowY = 420;
-  archeryMsg.textContent = '';
-});
-
-// ============ WORD DATA (inline) ============
-ALL_GROUPS = [
+// ============ WORD DATA ============
+const ALL_GROUPS = [
   { name: "Set 1: My First Words", words: [
     {word:"a",alts:["a","ay","eh"]},{word:"I",alts:["i","eye"]},{word:"the",alts:["the","da","duh"]},
     {word:"is",alts:["is"]},{word:"it",alts:["it"]},{word:"in",alts:["in","inn","n"]},
@@ -1153,252 +249,456 @@ ALL_GROUPS = [
     {word:"write",alts:["write","right","rite"]}
   ]}
 ];
-ALL_WORDS = [];
+const ALL_WORDS = [];
 ALL_GROUPS.forEach(g => g.words.forEach(w => { w.group = g.name; ALL_WORDS.push(w); }));
 
-// On first run, only Set 1 is enabled
-if (!localStorage.getItem(DISABLED_KEY)) {
-  const disabled = {};
-  ALL_GROUPS.forEach((g, i) => {
-    if (i > 0) g.words.forEach(w => { disabled[w.word] = true; });
-  });
-  saveDisabled(disabled);
+// ============ STATE ============
+const K = { counts: 'sw_counts', disabled: 'sw_disabled', score: 'sw_score',
+  mastery: 'sw_mastery', rotation: 'sw_rotation', collapsed: 'sw_collapsed' };
+
+let MASTERY = parseInt(localStorage.getItem(K.mastery)) || 5;
+let ROTATION = localStorage.getItem(K.rotation) === 'true';
+let activeWords = [];
+let currentWord = '';
+let wordMatched = false;
+let wordsRead = parseInt(localStorage.getItem(K.score)) || 0;
+let wordTimer = null, tickInterval = null, isSpeaking = false, settingsOpen = false;
+const WORD_TIME = 5000;
+
+function getCounts() { return store.get(K.counts) || {}; }
+function getDisabled() { return store.get(K.disabled) || {}; }
+
+function initDefaults() {
+  if (localStorage.getItem(K.disabled)) return;
+  const d = {};
+  ALL_GROUPS.forEach((g, i) => { if (i > 0) g.words.forEach(w => { d[w.word] = true; }); });
+  store.set(K.disabled, d);
 }
 
-refreshActiveWords();
-showNewWord();
+function refreshActive() {
+  const counts = getCounts(), disabled = getDisabled();
+  activeWords = ALL_WORDS.filter(w => !disabled[w.word] && (counts[w.word] || 0) < MASTERY);
+}
 
-// ============ SETTINGS PANEL ============
-const settingsBtn = document.getElementById('settings-btn');
-const settingsOverlay = document.getElementById('settings-overlay');
-const settingsClose = document.getElementById('settings-close');
-const settingsReset = document.getElementById('settings-reset');
-const masteryInput = document.getElementById('mastery-input');
-const wordSettingsList = document.getElementById('word-settings-list');
-const rotationToggle = document.getElementById('rotation-toggle');
+// ============ DOM REFS ============
+const sightWord = $('sight-word'), card = $('sight-word-card'), msg = $('message');
+const scoreEl = $('score'), heardText = $('heard-text'), timerBar = $('timer-bar');
+const micDot = $('mic-dot'), micStatus = $('mic-status');
+const wordGame = $('word-game'), archeryGame = $('archery-game');
+const transEl = $('transition'), transText = $('transition-text'), transSub = $('transition-sub');
 
-let settingsOpen = false;
+// ============ TTS ============
+function sayWord(word, cb) {
+  let done = false;
+  const finish = () => { if (done) return; done = true; isSpeaking = false; cb && cb(); };
+  try {
+    isSpeaking = true;
+    speechSynthesis.cancel();
+    setTimeout(() => {
+      const u = new SpeechSynthesisUtterance(word);
+      Object.assign(u, { rate: 0.85, pitch: 1.1, lang: 'en-US', onend: finish, onerror: finish });
+      speechSynthesis.speak(u);
+      setTimeout(finish, 2500);
+    }, 100);
+  } catch { finish(); }
+}
+
+// ============ TIMERS ============
+function stopTimers() {
+  if (wordTimer) { clearTimeout(wordTimer); wordTimer = null; }
+  if (tickInterval) { clearInterval(tickInterval); tickInterval = null; }
+}
+
+// ============ SIGHT WORD GAME ============
+function showNewWord() {
+  stopTimers();
+  refreshActive();
+  if (!activeWords.length) {
+    sightWord.textContent = '';
+    msg.textContent = 'You learned all the words!';
+    card.classList.add('success');
+    heardText.textContent = '';
+    return;
+  }
+  let entry;
+  do { entry = pick(activeWords); } while (entry.word === currentWord && activeWords.length > 1);
+  currentWord = entry.word;
+  wordMatched = false;
+  sightWord.textContent = currentWord;
+  card.className = '';
+  msg.textContent = 'Say the word!';
+  heardText.textContent = '';
+
+  const t0 = Date.now();
+  timerBar.style.width = '100%';
+  timerBar.className = '';
+  tickInterval = setInterval(() => {
+    const pct = Math.max(0, 1 - (Date.now() - t0) / WORD_TIME) * 100;
+    timerBar.style.width = pct + '%';
+    timerBar.className = pct < 30 ? 'danger' : pct < 60 ? 'warning' : '';
+  }, 50);
+
+  wordTimer = setTimeout(() => {
+    if (wordMatched) return;
+    wordMatched = true;
+    stopTimers();
+    timerBar.style.width = '0%';
+    card.classList.add('timeout');
+    msg.textContent = `The word is "${currentWord}"`;
+    heardText.textContent = '';
+    sayWord(currentWord, () => setTimeout(() => { card.classList.remove('timeout'); showNewWord(); }, 1000));
+  }, WORD_TIME);
+}
+
+function checkMatch(transcript) {
+  if (wordMatched) return;
+  const entry = ALL_WORDS.find(w => w.word === currentWord);
+  const alts = entry ? entry.alts : [currentWord.toLowerCase()];
+  const words = transcript.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim().split(/\s+/);
+  const heard = transcript.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!alts.some(a => words.includes(a) || heard.includes(a))) return;
+
+  wordMatched = true;
+  stopTimers();
+  const counts = getCounts();
+  counts[currentWord] = (counts[currentWord] || 0) + 1;
+  store.set(K.counts, counts);
+  const count = counts[currentWord];
+
+  if (count >= MASTERY) {
+    const disabled = getDisabled();
+    disabled[currentWord] = true;
+    if (ROTATION) {
+      const c = ALL_WORDS.find(w => disabled[w.word] && w.word !== currentWord && (counts[w.word] || 0) < MASTERY);
+      if (c) delete disabled[c.word];
+    }
+    store.set(K.disabled, disabled);
+  }
+
+  wordsRead++;
+  localStorage.setItem(K.score, wordsRead);
+  scoreEl.textContent = wordsRead;
+  card.className = 'success word-success';
+  msg.textContent = `Yes! "${currentWord}"!` + (count >= MASTERY ? ' (Mastered!)' : ` (${count}/${MASTERY})`);
+  heardText.textContent = '';
+  sayWord(currentWord, () => setTimeout(() => {
+    showTransition(`You said "${currentWord}"!`, 'Time for Target Practice!', startArchery);
+  }, 300));
+}
+
+// ============ SPEECH RECOGNITION ============
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null, micStarted = false;
+
+function startListening() {
+  if (!recognition || micStarted) return;
+  try { recognition.start(); micStarted = true; } catch {}
+}
+
+if (SR) {
+  recognition = new SR();
+  Object.assign(recognition, { continuous: true, interimResults: true, lang: 'en-US' });
+  recognition.onstart = () => { micDot.classList.add('listening'); micStatus.textContent = 'Listening'; };
+  recognition.onresult = (e) => {
+    if (isSpeaking) return;
+    let t = '';
+    for (let i = e.resultIndex; i < e.results.length; i++) t += e.results[i][0].transcript;
+    if (t.trim()) { heardText.textContent = `"${t.trim()}"`; checkMatch(t); }
+  };
+  recognition.onend = () => { micDot.classList.remove('listening'); micStarted = false; setTimeout(startListening, 200); };
+  recognition.onerror = (e) => {
+    micDot.classList.remove('listening'); micStarted = false;
+    if (e.error === 'not-allowed') micStatus.textContent = 'Mic access needed — reload';
+    else setTimeout(startListening, 500);
+  };
+  document.addEventListener('click', function init() { document.removeEventListener('click', init); startListening(); });
+} else {
+  micStatus.textContent = 'No mic support';
+}
+
+// ============ TRANSITION ============
+function showTransition(text, sub, cb) {
+  transText.textContent = text;
+  transSub.textContent = sub;
+  transEl.style.display = 'flex';
+  setTimeout(() => { transEl.style.display = 'none'; cb(); }, 2000);
+}
+
+// ============ ARCHERY GAME ============
+const canvas = $('archery-canvas'), ctx = canvas.getContext('2d');
+const hitsEl = $('hits'), archeryMsg = $('archery-msg');
+const W = 700, H = 450;
+
+const arc = {
+  hits: 0, targetX: 350, targetY: 120, targetR: 50, targetDX: 2, targetDY: 0.7,
+  flying: false, done: false, ax: 350, ay: 420, atx: 0, aty: 0, progress: 0,
+  particles: [], resultIcon: null, resultAlpha: 0, animId: null
+};
+
+function startArchery() {
+  wordGame.style.display = 'none';
+  archeryGame.style.display = 'flex';
+  Object.assign(arc, {
+    targetX: 350, targetY: 120, targetDX: 1.5 + Math.random() * 1.5,
+    targetDY: 0.5 + Math.random() * 0.8, flying: false, done: false,
+    particles: [], resultIcon: null, resultAlpha: 0
+  });
+  hitsEl.textContent = arc.hits;
+  archeryMsg.textContent = 'Click or tap to shoot!';
+  if (arc.animId) cancelAnimationFrame(arc.animId);
+  archeryLoop();
+}
+
+function drawTarget(x, y, r) {
+  for (let i = 4; i >= 0; i--) {
+    ctx.beginPath();
+    ctx.arc(x, y, r * (i + 1) / 5, 0, Math.PI * 2);
+    ctx.fillStyle = i % 2 ? '#fff' : '#e74c3c';
+    ctx.fill();
+    ctx.strokeStyle = '#c0392b'; ctx.lineWidth = 1.5; ctx.stroke();
+  }
+}
+
+function drawBow() {
+  ctx.save(); ctx.translate(350, 420);
+  ctx.strokeStyle = '#8B4513'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.arc(0, 0, 30, -2.2, 2.2); ctx.stroke();
+  ctx.strokeStyle = '#dfe6e9'; ctx.lineWidth = 2;
+  const [bx, by] = [30 * Math.cos(2.2), 30 * Math.sin(2.2)];
+  ctx.beginPath(); ctx.moveTo(bx, -by); ctx.lineTo(bx, by); ctx.stroke();
+  if (!arc.flying && !arc.done) {
+    ctx.strokeStyle = '#795548'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(-25, 0); ctx.lineTo(10, 0); ctx.stroke();
+    ctx.fillStyle = '#555'; ctx.beginPath();
+    ctx.moveTo(10, 0); ctx.lineTo(4, -5); ctx.lineTo(4, 5); ctx.closePath(); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawArrow(x, y, angle) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
+  ctx.strokeStyle = '#795548'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(-20, 0); ctx.lineTo(15, 0); ctx.stroke();
+  ctx.fillStyle = '#555'; ctx.beginPath();
+  ctx.moveTo(15, 0); ctx.lineTo(8, -5); ctx.lineTo(8, 5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#e74c3c'; ctx.beginPath();
+  ctx.moveTo(-20, 0); ctx.lineTo(-26, -5); ctx.lineTo(-22, 0); ctx.lineTo(-26, 5); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawResultIcon() {
+  if (!arc.resultIcon) return;
+  arc.resultAlpha = Math.min(1, arc.resultAlpha + 0.06);
+  ctx.save(); ctx.globalAlpha = arc.resultAlpha; ctx.translate(350, 200);
+  ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const hit = arc.resultIcon === 'hit';
+  ctx.fillStyle = hit ? 'rgba(0,184,148,0.85)' : 'rgba(214,48,49,0.85)';
+  ctx.beginPath(); ctx.arc(0, 0, 70, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#fff';
+  if (hit) {
+    ctx.beginPath(); ctx.moveTo(-30, 0); ctx.lineTo(-8, 25); ctx.lineTo(32, -25); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.moveTo(-25, -25); ctx.lineTo(25, 25); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(25, -25); ctx.lineTo(-25, 25); ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function archeryLoop() {
+  const s = arc;
+  ctx.clearRect(0, 0, W, H);
+  const sky = ctx.createLinearGradient(0, 0, 0, 380);
+  sky.addColorStop(0, '#74b9ff'); sky.addColorStop(1, '#dfe6e9');
+  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, 380);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  [100, 300, 520].forEach((cx, i) => {
+    ctx.beginPath();
+    ctx.arc(cx, 50 + i * 25, 25, 0, Math.PI * 2);
+    ctx.arc(cx + 25, 40 + i * 25, 20, 0, Math.PI * 2);
+    ctx.arc(cx + 45, 50 + i * 25, 25, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  ctx.fillStyle = '#27ae60'; ctx.fillRect(0, 380, W, 70);
+
+  s.targetX += s.targetDX; s.targetY += s.targetDY;
+  if (s.targetX < s.targetR + 20 || s.targetX > W - s.targetR - 20) s.targetDX *= -1;
+  if (s.targetY < s.targetR + 20 || s.targetY > 250) s.targetDY *= -1;
+  drawTarget(s.targetX, s.targetY, s.targetR);
+
+  if (s.flying) {
+    s.progress += 0.04;
+    if (s.progress >= 1) {
+      s.progress = 1; s.flying = false;
+      const dx = s.ax - s.targetX, dy = s.ay - s.targetY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const hit = dist < s.targetR + 5;
+      if (hit) { s.hits++; hitsEl.textContent = s.hits; }
+      archeryMsg.textContent = hit ? (dist < s.targetR * 0.4 ? 'BULLSEYE!' : 'HIT!') : 'Miss!';
+      s.done = true; s.resultIcon = hit ? 'hit' : 'miss'; s.resultAlpha = 0;
+      for (let i = 0; i < 15; i++) s.particles.push({
+        x: s.ax, y: s.ay, vx: (Math.random() - 0.5) * 8, vy: (Math.random() - 0.5) * 8,
+        life: 30 + Math.random() * 20, max: 50, color: hit ? '#f1c40f' : '#636e72', size: 3 + Math.random() * 4
+      });
+      setTimeout(() => {
+        const m = hit ? (dist < s.targetR * 0.4 ? 'Bullseye!' : 'Nice hit!') : 'You missed!';
+        showTransition(m, 'Next word!', () => { archeryGame.style.display = 'none'; wordGame.style.display = 'flex'; showNewWord(); });
+      }, 1800);
+    }
+    const t = s.progress;
+    s.ax = 350 + (s.atx - 350) * t;
+    s.ay = 420 + (s.aty - 420) * t - Math.sin(t * Math.PI) * 40;
+    drawArrow(s.ax, s.ay, Math.atan2((s.aty - 420) - Math.cos(t * Math.PI) * 40 * Math.PI, s.atx - 350));
+  }
+
+  drawBow();
+  drawResultIcon();
+
+  s.particles = s.particles.filter(p => p.life > 0);
+  s.particles.forEach(p => {
+    p.x += p.vx; p.y += p.vy; p.vy += 0.2; p.life--;
+    ctx.globalAlpha = p.life / p.max; ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life / p.max, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+  s.animId = requestAnimationFrame(archeryLoop);
+}
+
+canvas.addEventListener('click', (e) => {
+  if (arc.flying || arc.done) return;
+  const r = canvas.getBoundingClientRect();
+  Object.assign(arc, {
+    flying: true, progress: 0, ax: 350, ay: 420,
+    atx: (e.clientX - r.left) * W / r.width, aty: (e.clientY - r.top) * H / r.height
+  });
+  archeryMsg.textContent = '';
+});
+
+// ============ SETTINGS ============
+const masteryInput = $('mastery-input'), rotationToggle = $('rotation-toggle');
+const wordList = $('word-settings-list');
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
 
 function openSettings() {
   settingsOpen = true;
   stopTimers();
-  const counts = loadCounts();
-  const disabled = loadDisabled();
-  masteryInput.value = MASTERY_COUNT;
-  rotationToggle.checked = ROTATION_ON;
-
-  wordSettingsList.innerHTML = '';
+  const counts = getCounts(), disabled = getDisabled(), collapsed = store.get(K.collapsed) || {};
+  masteryInput.value = MASTERY;
+  rotationToggle.checked = ROTATION;
+  wordList.innerHTML = '';
 
   ALL_GROUPS.forEach((group, gi) => {
-    // Group header
-    const header = document.createElement('div');
-    header.className = 'group-header';
+    const header = el('div', 'group-header');
+    const left = el('span');
+    const chevron = el('span', 'group-chevron' + (collapsed[gi] ? '' : ' collapsed'), '\u25BC');
+    left.appendChild(chevron);
+    left.appendChild(document.createTextNode(' ' + group.name));
+    left.style.cursor = 'pointer';
 
-    const leftSide = document.createElement('span');
-    const chevron = document.createElement('span');
-    const collapsedGroups = loadCollapsed();
-    const isCollapsed = !collapsedGroups[gi]; // default collapsed, true = expanded
-    chevron.className = 'group-chevron' + (isCollapsed ? ' collapsed' : '');
-    chevron.textContent = '\u25BC';
-    leftSide.appendChild(chevron);
-    leftSide.appendChild(document.createTextNode(' ' + group.name));
+    const right = el('span', 'group-right');
+    const countSpan = el('span', 'group-count', group.words.filter(w => !disabled[w.word]).length + '/' + group.words.length);
+    const allBtn = el('button', 'group-btn', 'All');
+    const noneBtn = el('button', 'group-btn', 'None');
+    [countSpan, allBtn, noneBtn].forEach(b => right.appendChild(b));
+    header.append(left, right);
+    wordList.appendChild(header);
 
-    const rightSide = document.createElement('span');
-    rightSide.className = 'group-right';
+    const wordsDiv = el('div', 'group-words' + (collapsed[gi] ? '' : ' collapsed'));
+    const updateCount = () => { countSpan.textContent = wordsDiv.querySelectorAll('.toggle-input:checked').length + '/' + group.words.length; };
 
-    const enabledCount = group.words.filter(w => !disabled[w.word]).length;
-    const countSpan = document.createElement('span');
-    countSpan.className = 'group-count';
-    countSpan.textContent = enabledCount + '/' + group.words.length;
-
-    const allBtn = document.createElement('button');
-    allBtn.className = 'group-btn';
-    allBtn.textContent = 'All';
-    const noneBtn = document.createElement('button');
-    noneBtn.className = 'group-btn';
-    noneBtn.textContent = 'None';
-
-    rightSide.appendChild(countSpan);
-    rightSide.appendChild(allBtn);
-    rightSide.appendChild(noneBtn);
-
-    header.appendChild(leftSide);
-    header.appendChild(rightSide);
-    wordSettingsList.appendChild(header);
-
-    // Words container
-    const wordsDiv = document.createElement('div');
-    wordsDiv.className = 'group-words' + (isCollapsed ? ' collapsed' : '');
-    wordsDiv.dataset.group = gi;
-
-    function updateGroupCount() {
-      const on = wordsDiv.querySelectorAll('.toggle-input:checked').length;
-      countSpan.textContent = on + '/' + group.words.length;
-    }
-
-    // Collapse/expand
-    leftSide.style.cursor = 'pointer';
-    leftSide.addEventListener('click', () => {
-      wordsDiv.classList.toggle('collapsed');
-      chevron.classList.toggle('collapsed');
-      const cg = loadCollapsed();
-      cg[gi] = !wordsDiv.classList.contains('collapsed');
-      saveCollapsed(cg);
+    left.addEventListener('click', () => {
+      wordsDiv.classList.toggle('collapsed'); chevron.classList.toggle('collapsed');
+      const c = store.get(K.collapsed) || {}; c[gi] = !wordsDiv.classList.contains('collapsed'); store.set(K.collapsed, c);
     });
-
-    // All/None buttons
-    allBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      wordsDiv.querySelectorAll('.toggle-input').forEach(t => t.checked = true);
-      updateGroupCount();
-    });
-    noneBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      wordsDiv.querySelectorAll('.toggle-input').forEach(t => t.checked = false);
-      updateGroupCount();
-    });
-
-    rightSide.addEventListener('click', e => e.stopPropagation());
+    allBtn.addEventListener('click', e => { e.stopPropagation(); wordsDiv.querySelectorAll('.toggle-input').forEach(t => t.checked = true); updateCount(); });
+    noneBtn.addEventListener('click', e => { e.stopPropagation(); wordsDiv.querySelectorAll('.toggle-input').forEach(t => t.checked = false); updateCount(); });
+    right.addEventListener('click', e => e.stopPropagation());
 
     group.words.forEach(w => {
-      const row = document.createElement('div');
-      row.className = 'settings-row';
+      const row = el('div', 'settings-row');
+      row.appendChild(el('span', 'settings-word', w.word));
 
-      const wordLabel = document.createElement('span');
-      wordLabel.className = 'settings-word';
-      wordLabel.textContent = w.word;
+      const cd = el('div', 'settings-count');
+      const ci = Object.assign(document.createElement('input'), { type: 'number', min: 0, max: 99, value: counts[w.word] || 0, className: 'count-input' });
+      ci.dataset.word = w.word;
+      cd.append(ci, Object.assign(el('label', 'mastery-label', '/ ' + MASTERY)));
+      row.appendChild(cd);
 
-      const countDiv = document.createElement('div');
-      countDiv.className = 'settings-count';
-      const countInput = document.createElement('input');
-      countInput.type = 'number';
-      countInput.min = 0;
-      countInput.max = 99;
-      countInput.value = counts[w.word] || 0;
-      countInput.dataset.word = w.word;
-      countInput.className = 'count-input';
-      const countLabel = document.createElement('label');
-      countLabel.textContent = '/ ' + MASTERY_COUNT;
-      countLabel.className = 'mastery-label';
-      countDiv.appendChild(countInput);
-      countDiv.appendChild(countLabel);
-
-      const toggle = document.createElement('label');
-      toggle.className = 'settings-toggle';
-      const checkbox = document.createElement('input');
-      checkbox.type = 'checkbox';
-      checkbox.checked = !disabled[w.word];
-      checkbox.dataset.word = w.word;
-      checkbox.className = 'toggle-input';
-      // Re-enabling a mastered/disabled word resets its count
-      checkbox.addEventListener('change', () => {
-        if (checkbox.checked && parseInt(countInput.value) >= (parseInt(masteryInput.value) || MASTERY_COUNT)) {
-          countInput.value = 0;
-        }
-        updateGroupCount();
+      const tog = el('label', 'toggle');
+      const cb = Object.assign(document.createElement('input'), { type: 'checkbox', checked: !disabled[w.word], className: 'toggle-input' });
+      cb.dataset.word = w.word;
+      cb.addEventListener('change', () => {
+        if (cb.checked && parseInt(ci.value) >= (parseInt(masteryInput.value) || MASTERY)) ci.value = 0;
+        updateCount();
       });
-      const slider = document.createElement('span');
-      slider.className = 'slider';
-      toggle.appendChild(checkbox);
-      toggle.appendChild(slider);
-
-      row.appendChild(wordLabel);
-      row.appendChild(countDiv);
-      row.appendChild(toggle);
+      tog.append(cb, el('span', 'slider'));
+      row.appendChild(tog);
       wordsDiv.appendChild(row);
     });
-
-    wordSettingsList.appendChild(wordsDiv);
+    wordList.appendChild(wordsDiv);
   });
-
-  settingsOverlay.style.display = 'flex';
+  $('settings-overlay').style.display = 'flex';
 }
 
 function closeSettings() {
   if (!settingsOpen) return;
-  // Save mastery count
-  const newMastery = parseInt(masteryInput.value) || 5;
-  MASTERY_COUNT = Math.max(1, newMastery);
-  localStorage.setItem('sightWordMastery', String(MASTERY_COUNT));
+  MASTERY = Math.max(1, parseInt(masteryInput.value) || 5);
+  localStorage.setItem(K.mastery, MASTERY);
+  ROTATION = rotationToggle.checked;
+  localStorage.setItem(K.rotation, ROTATION);
 
-  // Save rotation
-  ROTATION_ON = rotationToggle.checked;
-  localStorage.setItem('sightWordRotationOn', String(ROTATION_ON));
+  const counts = getCounts();
+  document.querySelectorAll('.count-input').forEach(i => { counts[i.dataset.word] = Math.max(0, parseInt(i.value) || 0); });
+  store.set(K.counts, counts);
 
-  // Save per-word counts
-  const counts = loadCounts();
-  document.querySelectorAll('.count-input').forEach(input => {
-    counts[input.dataset.word] = Math.max(0, parseInt(input.value) || 0);
-  });
-  saveCounts(counts);
-
-  // Save disabled state
   const disabled = {};
-  document.querySelectorAll('.toggle-input').forEach(cb => {
-    if (!cb.checked) disabled[cb.dataset.word] = true;
-  });
-  saveDisabled(disabled);
+  document.querySelectorAll('.toggle-input').forEach(cb => { if (!cb.checked) disabled[cb.dataset.word] = true; });
+  store.set(K.disabled, disabled);
 
-  settingsOverlay.style.display = 'none';
+  $('settings-overlay').style.display = 'none';
   settingsOpen = false;
-  refreshActiveWords();
+  refreshActive();
   showNewWord();
 }
 
-settingsBtn.addEventListener('click', openSettings);
-settingsClose.addEventListener('click', closeSettings);
-settingsOverlay.addEventListener('click', (e) => {
-  if (e.target === settingsOverlay) closeSettings();
+$('settings-btn').addEventListener('click', openSettings);
+$('settings-close').addEventListener('click', closeSettings);
+$('settings-overlay').addEventListener('click', e => { if (e.target === $('settings-overlay')) closeSettings(); });
+
+$('settings-reset').addEventListener('click', () => {
+  if (!confirm('Reset to defaults? This clears all progress.')) return;
+  [K.counts, K.score, K.mastery, K.collapsed, K.rotation].forEach(k => store.del(k));
+  MASTERY = 5; ROTATION = false; wordsRead = 0; scoreEl.textContent = 0;
+  const d = {};
+  ALL_GROUPS.forEach((g, i) => { if (i > 0) g.words.forEach(w => { d[w.word] = true; }); });
+  store.set(K.disabled, d);
+  settingsOpen = false;
+  $('settings-overlay').style.display = 'none';
+  refreshActive(); showNewWord();
 });
 
-settingsReset.addEventListener('click', () => {
-  if (confirm('Reset to defaults? This clears all progress.')) {
-    localStorage.removeItem(COUNTS_KEY);
-    localStorage.removeItem(SCORE_KEY);
-    localStorage.removeItem('sightWordMastery');
-    localStorage.removeItem('sightWordCollapsed');
-    localStorage.removeItem('sightWordRotationOn');
-    MASTERY_COUNT = 5;
-    ROTATION_ON = false;
-    wordsRead = 0;
-    scoreEl.textContent = 0;
-    // Restore initial defaults: only Set 1 enabled
-    const disabled = {};
-    ALL_GROUPS.forEach((g, i) => {
-      if (i > 0) g.words.forEach(w => { disabled[w.word] = true; });
-    });
-    saveDisabled(disabled);
-    settingsOpen = false;
-    settingsOverlay.style.display = 'none';
-    refreshActiveWords();
-    showNewWord();
-  }
-});
-
-// Update mastery labels and toggles live when mastery input changes
 masteryInput.addEventListener('input', () => {
   if (!settingsOpen) return;
-  const v = masteryInput.value || '?';
-  const threshold = parseInt(masteryInput.value) || MASTERY_COUNT;
-  document.querySelectorAll('.mastery-label').forEach(l => {
-    l.textContent = '/ ' + v;
-  });
-  // Auto-disable words that have hit the new threshold (but never auto-enable)
+  const v = masteryInput.value || '?', threshold = parseInt(masteryInput.value) || MASTERY;
+  document.querySelectorAll('.mastery-label').forEach(l => l.textContent = '/ ' + v);
   document.querySelectorAll('.toggle-input').forEach(cb => {
-    const countInput = cb.closest('.settings-row')
-      ? cb.closest('.settings-row').querySelector('.count-input')
-      : null;
-    if (countInput) {
-      const count = parseInt(countInput.value) || 0;
-      if (count >= threshold && cb.checked) {
-        cb.checked = false;
-      }
-    }
+    const ci = cb.closest('.settings-row')?.querySelector('.count-input');
+    if (ci && parseInt(ci.value) >= threshold && cb.checked) cb.checked = false;
   });
 });
 
-// Init score display
+// ============ INIT ============
+initDefaults();
+refreshActive();
 scoreEl.textContent = wordsRead;
+showNewWord();
 </script>
 </body>
 </html>
